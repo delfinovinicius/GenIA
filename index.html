@@ -326,7 +326,7 @@
       </div>
       <iframe id="chat" title="Conversa com a GenIA" allow="clipboard-write" hidden></iframe>
     </div>
-    <p class="chat-foot">A GenIA pode errar. Quem conduz a aula e avalia é a professora.</p>
+    <p class="chat-foot">Abriu a conversa de outra aula? Toque em ↻ no alto do chat. · A GenIA pode errar; quem avalia é a professora.</p>
   </main>
 </div>
 
@@ -433,7 +433,7 @@
     var f=$("chat"); f.src=url; f.hidden=false; $("welcome").hidden=true;
     $("chat-sub").textContent="Aula "+a.n+" · "+a.title+" · código "+v;
     $("restart").hidden=false;
-    toast(c1?"No chat, confira o código e a aula e toque em “Iniciar conversa”.":"Digite no chat o código e escolha a aula "+a.n+".");
+    toast("Se aparecer a conversa de outra aula, toque em ↻ (nova conversa) no alto do chat. Depois confira o código e a aula e toque em “Iniciar conversa”.");
     setView("chat");
   }
   $("restart").onclick=function(){ setView("lesson"); trail.scrollIntoView({behavior:"smooth"}); };
@@ -463,7 +463,7 @@
   [].forEach.call(document.querySelectorAll(".dock button"),function(b){ b.onclick=function(){ setView(b.dataset.view); }; });
 
   // Aviso curto
-  var tt; function toast(m){ var el=$("toast"); el.textContent=m; el.classList.add("show"); clearTimeout(tt); tt=setTimeout(function(){el.classList.remove("show")},3800); }
+  var tt; function toast(m){ var el=$("toast"); el.textContent=m; el.classList.add("show"); clearTimeout(tt); tt=setTimeout(function(){el.classList.remove("show")},Math.max(3800,m.length*70)); }
 
   // Sobre
   var dlg=$("about");
