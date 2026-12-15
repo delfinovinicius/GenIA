@@ -225,11 +225,11 @@
     <section class="card start">
       <h1>Bem-vindo ao caso do Davi.</h1>
       <p>Em quatro aulas, você descobre como o albinismo passou de uma geração a outra. A GenIA conversa com você, mas quem pensa e escreve é você.</p>
-      <label class="label" for="code">1. Seu código</label>
+      <label class="label" for="code">1. Número do seu cartão</label>
       <div class="field">
-        <input id="code" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" placeholder="3A-07" aria-describedby="code-hint">
+        <input id="code" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="07" aria-describedby="code-hint">
       </div>
-      <p class="hint" id="code-hint">Use o código do cartão que a professora entregou. Nunca use nome, matrícula ou número da chamada.</p>
+      <p class="hint" id="code-hint">Digite o número do cartão que você recebeu (de 01 a 40). Nunca use nome, matrícula ou número da chamada.</p>
     </section>
 
     <section>
@@ -320,7 +320,7 @@
             <span class="h">a</span><span class="c">Aa</span><span class="c r">aa</span>
           </div>
           <h2>Por que o Davi tem albinismo, se os pais não têm?</h2>
-          <p>Digite seu código, escolha a aula de hoje e toque em <b>Começar</b>. A conversa abre já com os seus dados preenchidos.</p>
+          <p>Digite o número do seu cartão, escolha a aula de hoje e toque em <b>Começar</b>. A conversa abre já com os seus dados preenchidos.</p>
           <button type="button" class="go" id="go-welcome">Escolher a aula</button>
         </div>
       </div>
@@ -350,7 +350,7 @@
     <h3>Cuidados</h3>
     <ul>
       <li>Diz que é uma IA e que pode errar; não entrega respostas prontas nem reescreve o texto do estudante.</li>
-      <li>Não pede nem usa dados pessoais; o estudante entra só com um código de turma e número.</li>
+      <li>Não pede nem usa dados pessoais; o estudante entra só com o número do cartão que recebeu, sem relação com a chamada.</li>
       <li>Não dá nota: a linha de progresso mostra o que falta, e quem avalia é o professor regente.</li>
       <li>Diante de sofrimento ou violência, acolhe e orienta a procurar um adulto da escola (CVV 188, SAMU 192, Disque 100).</li>
       <li>Responde com base num material de referência com fontes de domínio público (MedlinePlus Genetics e NHGRI, dos EUA).</li>
@@ -409,13 +409,13 @@
   });
 
   // Código
-  var code=$("code"), hint=$("code-hint"), RE=/^[1-3][A-Z]-\d{2}$/;
-  function normCode(){ var v=code.value.toUpperCase().replace(/[^0-9A-Z-]/g,""); if(/^[1-3][A-Z]\d/.test(v)) v=v.slice(0,2)+"-"+v.slice(2); code.value=v.slice(0,5); return code.value; }
+  var code=$("code"), hint=$("code-hint"), RE=/^(0[1-9]|[1-3]\d|40)$/;
+  function normCode(){ var v=code.value.replace(/\D/g,"").slice(0,2); code.value=v; return v; }
   code.addEventListener("input",function(){
     var v=normCode(); S.setItem("genia-code",v);
-    if(!v){ hint.className="hint"; hint.textContent="Use o código do cartão que a professora entregou. Nunca use nome, matrícula ou número da chamada."; }
-    else if(RE.test(v)){ hint.className="hint ok"; hint.textContent="Código pronto. Agora escolha a aula de hoje."; }
-    else { hint.className="hint bad"; hint.textContent="Formato: série, turma, hífen e dois números (ex.: 3A-07)."; }
+    if(!v){ hint.className="hint"; hint.textContent="Digite o número do cartão que você recebeu (de 01 a 40). Nunca use nome, matrícula ou número da chamada."; }
+    else if(RE.test(v)){ hint.className="hint ok"; hint.textContent="Número pronto. Agora escolha a aula de hoje."; }
+    else { hint.className="hint bad"; hint.textContent="Use dois números, de 01 a 40 (ex.: 07)."; }
   });
 
   // Abre a conversa já preenchida (o Dify aceita os campos na URL, compactados em gzip e base64)
@@ -427,13 +427,13 @@
   }
   async function start(n){
     var v=normCode();
-    if(!RE.test(v)){ toast("Primeiro digite o seu código (ex.: 3A-07)."); setView("lesson"); code.focus(); return; }
+    if(!RE.test(v)){ toast("Primeiro digite o número do seu cartão (ex.: 07)."); setView("lesson"); code.focus(); return; }
     var a=AULAS[n-1]; current=a; select(n);
     var c1=await enc(v), c2=await enc(a.v), url=CHAT+(c1&&c2?"?codigo="+c1+"&aula="+c2:"");
     var f=$("chat"); f.src=url; f.hidden=false; $("welcome").hidden=true;
-    $("chat-sub").textContent="Aula "+a.n+" · "+a.title+" · código "+v;
+    $("chat-sub").textContent="Aula "+a.n+" · "+a.title+" · nº "+v;
     $("restart").hidden=false;
-    toast("Se aparecer a conversa de outra aula, toque em ↻ (nova conversa) no alto do chat. Depois confira o código e a aula e toque em “Iniciar conversa”.");
+    toast("Se aparecer a conversa de outra aula, toque em ↻ (nova conversa) no alto do chat. Depois confira o número e a aula e toque em “Iniciar conversa”.");
     setView("chat");
   }
   $("restart").onclick=function(){ setView("lesson"); trail.scrollIntoView({behavior:"smooth"}); };
