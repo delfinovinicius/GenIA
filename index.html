@@ -6,135 +6,214 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#14163A">
-<title>GenIA</title>
+<title>GenIA · genética em quatro aulas</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2314163A'/%3E%3Crect x='10' y='10' width='20' height='20' rx='3' fill='%235B7CFA'/%3E%3Crect x='34' y='10' width='20' height='20' rx='3' fill='%235B7CFA'/%3E%3Crect x='10' y='34' width='20' height='20' rx='3' fill='%235B7CFA'/%3E%3Crect x='34' y='34' width='20' height='20' rx='3' fill='%23E0479E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-  /* Identidade GenIA (público: estudantes da 3ª série). Cores de laboratório de citogenética: azul do corante dos cromossomos e magenta das sondas fluorescentes, fundo escuro de microscópio.
-     Linguagem visual de laboratório de genética: quadro de Punnett no símbolo, faixa de sequência (A T C G) sob a marca,
-     dupla hélice como costura entre o painel e a conversa, passos numerados como gerações de heredograma (I, II, III). */
+  /* Identidade GenIA: fundo escuro de microscópio, azul do corante e magenta da sonda; símbolo = quadro de Punnett Aa × Aa (o quadrado magenta é o aa). */
   :root{
-    --paper:#F4F4F9; --surface:#FFFFFF; --ink:#16172B; --muted:#5A5D78; --line:#DCDDEA;
-    --deep:#14163A; --deep-2:#1E2152; --leaf:#E0479E; --seed:#5B7CFA; --seed-soft:#FFF1DC; --warn:#6E4200; --probe-soft:#FBE3F0; --alert-edge:#E9A23B;
-    --a:#E0479E; --t:#4CC9F0; --c:#B59CFF; --g:#DCE1FF;  /* bases: adenina, timina, citosina, guanina */
-    --on-deep:#EEF0FF;
-    --display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
-    --body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+    --paper:#F4F4F9; --surface:#FFFFFF; --ink:#16172B; --muted:#55587A; --line:#DCDDEA;
+    --deep:#14163A; --deep-2:#1E2152; --leaf:#E0479E; --seed:#5B7CFA; --seed-ink:#3D5BE0;
+    --soft:#EEF1FF; --probe-soft:#FBE3F0; --warn-bg:#FFF1DC; --warn:#6E4200; --alert-edge:#E9A23B; --ok:#1C7C54;
+    --a:#E0479E; --t:#4CC9F0; --c:#B59CFF; --g:#DCE1FF; --on-deep:#EEF0FF;
+    --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+    --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",monospace;
+    --r:14px;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --paper:#0D0E22; --surface:#13152E; --ink:#E6E8F7; --muted:#9EA1C2; --line:#272A4D;
-      --seed-soft:#2B2213; --warn:#F3CF86; color-scheme:dark }
+    :root{ --paper:#0D0E22; --surface:#13152E; --ink:#E6E8F7; --muted:#A3A6C6; --line:#272A4D;
+      --soft:#1B1F47; --probe-soft:#3A1830; --warn-bg:#2B2213; --warn:#F3CF86; --seed-ink:#9DB0FF; --ok:#6FD3A4; color-scheme:dark }
   }
   *{box-sizing:border-box}
   html,body{height:100%}
   body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;
-       display:grid;grid-template-rows:auto auto 1fr;min-height:100%}
+       display:flex;flex-direction:column;min-height:100%}
+  button,input{font:inherit;color:inherit}
+  a{color:var(--seed-ink)}
+  :focus-visible{outline:3px solid var(--leaf);outline-offset:2px;border-radius:6px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  /* Marca */
-  .bar{background:var(--deep);color:var(--on-deep);display:flex;align-items:center;gap:16px;
-       padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .logo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
-  .logo svg{width:40px;height:40px;flex:none}
-  .wordmark{font-family:var(--display);font-weight:700;font-size:1.6rem;letter-spacing:-.02em;line-height:1}
-  .wordmark b{color:#F27BBF;font-weight:700}
-  .bar .sub{font-size:.95rem;opacity:.8;border-left:1px solid rgba(238,244,239,.25);padding-left:16px}
-  .bar .tag{margin-left:auto;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85;white-space:nowrap}
-
-  /* Faixa de sequência: cada base com a sua cor */
-  .seq{background:var(--deep-2);overflow:hidden;white-space:nowrap;font:700 .72rem/1 var(--mono);letter-spacing:.42em;
-       padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));user-select:none}
+  /* ---------- Barra superior ---------- */
+  .bar{background:var(--deep);color:var(--on-deep);display:flex;align-items:center;gap:14px;
+       padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+  .logo{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+  .logo svg{width:38px;height:38px;flex:none}
+  .wordmark{font:700 1.55rem/1 var(--display);letter-spacing:-.02em}
+  .wordmark b{color:#F27BBF}
+  .badge{font:700 .66rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(238,240,255,.45);border-radius:99px;padding:4px 7px}
+  .bar .sub{font-size:.95rem;opacity:.82;border-left:1px solid rgba(238,240,255,.25);padding-left:14px}
+  .bar .tools{margin-left:auto;display:flex;gap:6px;align-items:center}
+  .bar .tools button{color:var(--on-deep);background:transparent;border:1px solid rgba(238,240,255,.35);border-radius:8px;padding:5px 9px;cursor:pointer;font:700 .8rem var(--mono)}
+  .bar .tools button:hover{background:rgba(238,240,255,.1)}
+  .bar .tools .about{font:700 .85rem var(--body)}
+  .about .sm{display:none}
+  .seq{background:var(--deep-2);overflow:hidden;white-space:nowrap;font:700 .7rem/1 var(--mono);letter-spacing:.42em;padding:6px 0 6px 16px;user-select:none}
   .seq i{font-style:normal}
   .seq .A{color:var(--a)} .seq .T{color:var(--t)} .seq .C{color:var(--c)} .seq .G{color:var(--g)}
 
-  /* Corpo: painel | hélice | conversa */
-  .app{display:grid;grid-template-columns:340px 44px minmax(0,1fr);min-height:0}
-  .panel{background:var(--paper);overflow:auto;display:flex;flex-direction:column;gap:22px;
-         padding-block:26px;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:14px}
-  .helix{background:var(--paper) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%22120%22%20viewBox%3D%220%200%2044%20120%22%3E%3Cline%20x1%3D%2226.3%22%20y1%3D%226%22%20x2%3D%2222.0%22%20y2%3D%226%22%20stroke%3D%22%23E0479E%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2222.0%22%20y1%3D%226%22%20x2%3D%2217.7%22%20y2%3D%226%22%20stroke%3D%22%235B7CFA%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2233.3%22%20y1%3D%2218%22%20x2%3D%2222.0%22%20y2%3D%2218%22%20stroke%3D%22%234CC9F0%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2222.0%22%20y1%3D%2218%22%20x2%3D%2210.7%22%20y2%3D%2218%22%20stroke%3D%22%23E0479E%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2236.0%22%20y1%3D%2230%22%20x2%3D%2222.0%22%20y2%3D%2230%22%20stroke%3D%22%23B59CFF%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2222.0%22%20y1%3D%2230%22%20x2%3D%228.0%22%20y2%3D%2230%22%20stroke%3D%22%234CC9F0%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2233.3%22%20y1%3D%2242%22%20x2%3D%2222.0%22%20y2%3D%2242%22%20stroke%3D%22%235B7CFA%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2222.0%22%20y1%3D%2242%22%20x2%3D%2210.7%22%20y2%3D%2242%22%20stroke%3D%22%23B59CFF%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2226.3%22%20y1%3D%2254%22%20x2%3D%2222.0%22%20y2%3D%2254%22%20stroke%3D%22%23E0479E%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2222.0%22%20y1%3D%2254%22%20x2%3D%2217.7%22%20y2%3D%2254%22%20stroke%3D%22%23E0479E%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2217.7%22%20y1%3D%2266%22%20x2%3D%2222.0%22%20y2%3D%2266%22%20stroke%3D%22%234CC9F0%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2222.0%22%20y1%3D%2266%22%20x2%3D%2226.3%22%20y2%3D%2266%22%20stroke%3D%22%235B7CFA%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2210.7%22%20y1%3D%2278%22%20x2%3D%2222.0%22%20y2%3D%2278%22%20stroke%3D%22%23B59CFF%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2222.0%22%20y1%3D%2278%22%20x2%3D%2233.3%22%20y2%3D%2278%22%20stroke%3D%22%234CC9F0%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%228.0%22%20y1%3D%2290%22%20x2%3D%2222.0%22%20y2%3D%2290%22%20stroke%3D%22%23E0479E%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2222.0%22%20y1%3D%2290%22%20x2%3D%2236.0%22%20y2%3D%2290%22%20stroke%3D%22%23E0479E%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2210.7%22%20y1%3D%22102%22%20x2%3D%2222.0%22%20y2%3D%22102%22%20stroke%3D%22%235B7CFA%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2222.0%22%20y1%3D%22102%22%20x2%3D%2233.3%22%20y2%3D%22102%22%20stroke%3D%22%234CC9F0%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2217.7%22%20y1%3D%22114%22%20x2%3D%2222.0%22%20y2%3D%22114%22%20stroke%3D%22%234CC9F0%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2222.0%22%20y1%3D%22114%22%20x2%3D%2226.3%22%20y2%3D%22114%22%20stroke%3D%22%23B59CFF%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cpolyline%20points%3D%2222.00%2C0%2023.46%2C2%2024.91%2C4%2026.33%2C6%2027.69%2C8%2029.00%2C10%2030.23%2C12%2031.37%2C14%2032.40%2C16%2033.33%2C18%2034.12%2C20%2034.79%2C22%2035.31%2C24%2035.69%2C26%2035.92%2C28%2036.00%2C30%2035.92%2C32%2035.69%2C34%2035.31%2C36%2034.79%2C38%2034.12%2C40%2033.33%2C42%2032.40%2C44%2031.37%2C46%2030.23%2C48%2029.00%2C50%2027.69%2C52%2026.33%2C54%2024.91%2C56%2023.46%2C58%2022.00%2C60%2020.54%2C62%2019.09%2C64%2017.67%2C66%2016.31%2C68%2015.00%2C70%2013.77%2C72%2012.63%2C74%2011.60%2C76%2010.67%2C78%209.88%2C80%209.21%2C82%208.69%2C84%208.31%2C86%208.08%2C88%208.00%2C90%208.08%2C92%208.31%2C94%208.69%2C96%209.21%2C98%209.88%2C100%2010.67%2C102%2011.60%2C104%2012.63%2C106%2013.77%2C108%2015.00%2C110%2016.31%2C112%2017.67%2C114%2019.09%2C116%2020.54%2C118%2022.00%2C120%22%20fill%3D%22none%22%20stroke%3D%22%235B7CFA%22%20stroke-width%3D%222.5%22/%3E%3Cpolyline%20points%3D%2222.00%2C0%2020.54%2C2%2019.09%2C4%2017.67%2C6%2016.31%2C8%2015.00%2C10%2013.77%2C12%2012.63%2C14%2011.60%2C16%2010.67%2C18%209.88%2C20%209.21%2C22%208.69%2C24%208.31%2C26%208.08%2C28%208.00%2C30%208.08%2C32%208.31%2C34%208.69%2C36%209.21%2C38%209.88%2C40%2010.67%2C42%2011.60%2C44%2012.63%2C46%2013.77%2C48%2015.00%2C50%2016.31%2C52%2017.67%2C54%2019.09%2C56%2020.54%2C58%2022.00%2C60%2023.46%2C62%2024.91%2C64%2026.33%2C66%2027.69%2C68%2029.00%2C70%2030.23%2C72%2031.37%2C74%2032.40%2C76%2033.33%2C78%2034.12%2C80%2034.79%2C82%2035.31%2C84%2035.69%2C86%2035.92%2C88%2036.00%2C90%2035.92%2C92%2035.69%2C94%2035.31%2C96%2034.79%2C98%2034.12%2C100%2033.33%2C102%2032.40%2C104%2031.37%2C106%2030.23%2C108%2029.00%2C110%2027.69%2C112%2026.33%2C114%2024.91%2C116%2023.46%2C118%2022.00%2C120%22%20fill%3D%22none%22%20stroke%3D%22%232A2F7A%22%20stroke-width%3D%222.5%22/%3E%3C/svg%3E") center top/44px 120px repeat-y;animation:spin 9s linear infinite}
-  @keyframes spin{to{background-position:center 120px}}
-  @media (prefers-reduced-motion: reduce){ .helix{animation:none} }
+  /* ---------- Corpo ---------- */
+  .app{flex:1;display:grid;grid-template-columns:400px minmax(0,1fr);min-height:0}
+  .side{overflow:auto;padding:22px 18px 28px max(20px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:18px;border-right:1px solid var(--line)}
+  .label{font:700 .72rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 
-  .punnett{display:grid;grid-template-columns:16px repeat(2,34px);grid-template-rows:16px repeat(2,34px);gap:3px;font-family:var(--mono);font-weight:700;font-size:.72rem;flex:none}
-  .punnett .h{display:grid;place-items:center;color:var(--muted)}
-  .punnett .c{display:grid;place-items:center;border-radius:6px;background:var(--seed);color:#fff}
-  .punnett .r{background:var(--leaf);color:#fff}
-  .hero{display:flex;gap:16px;align-items:center}
-  .hero h1{font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.2;letter-spacing:-.015em;margin:0;text-wrap:balance}
-  .lead{margin:0;color:var(--muted)}
-  .label{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  /* Entrada: código */
+  .start h1{font:700 1.3rem/1.2 var(--display);letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+  .start p{margin:0 0 12px;color:var(--muted)}
+  .field{display:flex;gap:8px;align-items:center}
+  .field input{flex:1;min-width:0;border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;font:700 1.05rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .field input:focus{border-color:var(--seed);outline:none}
+  .hint{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+  .hint.ok{color:var(--ok)} .hint.bad{color:var(--warn)}
 
-  /* Passos como gerações de um heredograma */
-  .gens{list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:18px}
-  .gens::before{content:"";position:absolute;left:46px;top:14px;bottom:14px;width:2px;background:var(--line)}
-  .gens li{display:grid;grid-template-columns:26px 22px 1fr;gap:10px;align-items:start;position:relative}
-  .gen{font:700 .72rem/22px var(--mono);color:var(--muted);text-align:right}
-  .sym{width:22px;height:22px;background:var(--surface);border:2px solid var(--deep-2);z-index:1}
-  .sym.sq{border-radius:3px}
-  .sym.ci{border-radius:50%}
-  .sym.half{background:linear-gradient(90deg,var(--deep-2) 50%,var(--surface) 50%)}
-  .sym.full{background:var(--deep-2)}
-  @media (prefers-color-scheme: dark){ .sym{border-color:var(--leaf)} .sym.half{background:linear-gradient(90deg,var(--leaf) 50%,var(--surface) 50%)} .sym.full{background:var(--leaf)} }
+  /* Trilha das aulas (heredograma vertical) */
+  .trail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;position:relative}
+  .trail::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:var(--line)}
+  .step>button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;
+               background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px 10px 0;position:relative}
+  .step>button:hover{border-color:var(--seed)}
+  .step>button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+  .node{width:30px;height:30px;margin-left:7px;border-radius:9px;display:grid;place-items:center;font:700 .85rem var(--mono);color:#fff;background:var(--seed);z-index:1;box-shadow:0 0 0 4px var(--paper)}
+  .step:nth-child(4) .node{background:var(--leaf)}
+  .step .t{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .step .t small{font:700 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .step .t b{font:700 1rem/1.25 var(--display)}
+  .step .chev{color:var(--muted);font:700 1rem var(--mono);transition:transform .2s}
+  .step.on>button{border-color:var(--seed);box-shadow:0 0 0 2px var(--seed) inset}
+  .step.on .chev{transform:rotate(90deg)}
+  .step .more{display:none;margin:6px 0 0 44px;padding:12px 14px;border-left:3px solid var(--seed);background:var(--soft);border-radius:0 10px 10px 0}
+  .step:nth-child(4) .more{border-left-color:var(--leaf)}
+  .step.on .more{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .more p{margin:0 0 8px}
+  .more ol{margin:0 0 10px;padding-left:20px}
+  .more li{margin-bottom:3px}
+  .more .who{font-size:.9rem;color:var(--muted)}
+  .go{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;background:var(--deep);color:#fff;padding:10px 14px;font-weight:700;cursor:pointer}
+  .go:hover{background:var(--deep-2)}
+  .go:disabled{opacity:.5;cursor:not-allowed}
 
-  .alert{background:var(--seed-soft);color:var(--warn);border-left:4px solid var(--alert-edge);padding:12px 14px;border-radius:4px}
-  .alert strong{display:block;margin-bottom:2px}
-  .note{font-size:.9rem;color:var(--muted);margin:0}
-  .foot{margin-top:auto;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-
-  .chat{background:var(--surface);min-height:0;display:flex;border-left:1px solid var(--line)}
-  .chat iframe{border:0;width:100%;min-height:calc(100vh - 86px);display:block;background:var(--surface)}
-
-  .fs{display:flex;gap:4px}
-  .fs button{font:700 .8rem var(--mono);color:var(--on-deep);background:transparent;border:1px solid rgba(238,240,255,.35);border-radius:6px;padding:4px 8px;cursor:pointer}
-  .fs button:hover{background:rgba(238,240,255,.1)}
+  /* Caixa de ferramentas em abas */
+  .tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px}
+  .tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:7px 4px;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--muted)}
+  .tabs button[aria-selected="true"]{background:var(--deep);color:#fff}
+  .pane[hidden]{display:none}
+  .pedigree{width:100%;height:auto;display:block;margin:4px 0 10px}
+  .pedigree text{font:700 11px var(--body);fill:var(--ink)}
+  .pedigree .g{font:700 10px var(--mono);fill:var(--muted)}
+  .pedigree .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+  .pedigree .un{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+  .pedigree .af{fill:var(--leaf);stroke:var(--ink);stroke-width:2}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.84rem;color:var(--muted);margin:0 0 8px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:12px;height:12px;border:2px solid var(--ink);display:inline-block}
+  .legend i.af{background:var(--leaf)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+  .chip{border:1px solid var(--seed);background:var(--surface);color:var(--seed-ink);border-radius:99px;padding:7px 12px;font-weight:700;font-size:.9rem;cursor:pointer}
+  .chip:hover{background:var(--soft)}
+  .chip.end{border-color:var(--leaf);color:var(--leaf)}
   .rub{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:r}
-  .rub li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);counter-increment:r}
-  .rub li::before{content:counter(r);grid-row:span 2;font:700 .8rem/1.6 var(--mono);color:var(--seed)}
-  .rub b{font-size:.95rem}
-  .rub span{font-size:.88rem;color:var(--muted)}
+  .rub li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);counter-increment:r}
+  .rub li::before{content:counter(r);grid-row:span 2;font:700 .8rem/1.6 var(--mono);color:var(--seed-ink)}
+  .rub b{font-size:.95rem} .rub span{font-size:.88rem;color:var(--muted)}
   .rub li:last-child{border-color:var(--leaf)}
-  .glos{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 12px}
-  .glos summary{cursor:pointer;font-weight:700}
-  .glos dl{margin:10px 0 0;display:grid;gap:6px}
-  .glos dt{font-weight:700;font-size:.92rem}
-  .glos dd{margin:0 0 4px;font-size:.88rem;color:var(--muted)}
-  details.help,.mini-alert{display:none}
-  a:focus-visible,iframe:focus-visible,summary:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+  .marks{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+  .glos{margin:0;display:grid;gap:4px}
+  .glos dt{font-weight:700;font-size:.93rem}
+  .glos dd{margin:0 0 6px;font-size:.88rem;color:var(--muted)}
+  .small{font-size:.88rem;color:var(--muted);margin:0}
 
-  @media (max-width:860px){
-    .bar .sub,.bar .tag{display:none}
-    .fs{margin-left:auto}
-    .app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}
-    .panel,.helix{display:none}
-    .chat{border-left:0}
-    .mini-alert{display:block;margin:0;background:var(--seed-soft);color:var(--warn);font-size:.88rem;font-weight:700;border-left:4px solid var(--alert-edge);
-      padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-    details.help{display:block;margin:0;background:var(--paper);border-bottom:1px solid var(--line);
-      padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-    details.help summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
-    details.help summary::after{content:"+";margin-left:auto;font-family:var(--mono);color:var(--muted)}
-    details.help[open] summary::after{content:"–"}
-    details.help .inner{padding-top:14px}
-    .chat iframe{min-height:calc(100vh - 160px)}
+  .alert{background:var(--warn-bg);color:var(--warn);border-left:4px solid var(--alert-edge);padding:12px 14px;border-radius:6px;font-size:.92rem}
+  .alert strong{display:block;margin-bottom:2px}
+  .foot{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:0}
+
+  /* ---------- Conversa ---------- */
+  .chat{display:flex;flex-direction:column;min-height:0;background:var(--surface)}
+  .chat-head{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+  .avatar{width:38px;height:38px;border-radius:10px;background:var(--deep);display:grid;place-items:center;flex:none}
+  .avatar svg{width:28px;height:28px}
+  .chat-head .who{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .chat-head .who b{font:700 1rem var(--display)}
+  .chat-head .who span{font-size:.86rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill{margin-left:auto;font:700 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 9px;white-space:nowrap}
+  .ghost{border:1px solid var(--line);background:transparent;border-radius:10px;padding:7px 11px;font-weight:700;font-size:.88rem;cursor:pointer}
+  .ghost:hover{border-color:var(--seed)}
+  .frame{flex:1;position:relative;min-height:0}
+  .frame iframe{position:absolute;inset:0;border:0;width:100%;height:100%;background:var(--surface)}
+  .welcome{position:absolute;inset:0;display:grid;place-items:center;padding:24px;background:var(--surface);z-index:1}
+  .welcome[hidden]{display:none}
+  .welcome .box{max-width:460px;text-align:center}
+  .welcome h2{font:700 1.5rem/1.2 var(--display);margin:14px 0 8px;letter-spacing:-.015em}
+  .welcome p{color:var(--muted);margin:0 0 16px}
+  .welcome .punnett{margin:0 auto}
+  .punnett{display:grid;grid-template-columns:18px repeat(2,40px);grid-template-rows:18px repeat(2,40px);gap:4px;font:700 .78rem var(--mono);width:max-content}
+  .punnett .h{display:grid;place-items:center;color:var(--muted)}
+  .punnett .c{display:grid;place-items:center;border-radius:8px;background:var(--seed);color:#fff}
+  .punnett .r{background:var(--leaf)}
+  @media (prefers-reduced-motion: no-preference){ .punnett .r{animation:pulse 2.4s ease-in-out infinite} }
+  @keyframes pulse{50%{transform:scale(1.08)}}
+  .chat-foot{font-size:.8rem;color:var(--muted);text-align:center;padding:6px 12px;border-top:1px solid var(--line)}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--deep);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+
+  /* Sobre (para visitantes e banca) */
+  dialog{border:0;border-radius:18px;padding:0;max-width:760px;width:calc(100% - 24px);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  dialog::backdrop{background:rgba(13,14,34,.6)}
+  .dlg{padding:24px 26px}
+  .dlg h2{font:700 1.4rem/1.2 var(--display);margin:0 0 6px}
+  .dlg h3{font:700 1.02rem var(--display);margin:18px 0 8px}
+  .dlg p{margin:0 0 10px}
+  .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .grid4 div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper)}
+  .grid4 b{display:block;font-family:var(--display)}
+  .grid4 small{color:var(--muted);font:700 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .dlg ul{margin:0 0 10px;padding-left:20px}
+  .dlg .close{float:right;border:1px solid var(--line);background:transparent;border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:700}
+
+  /* ---------- Celular: abas inferiores ---------- */
+  .dock{display:none}
+  @media (max-width:900px){
+    .bar .sub{display:none}
+    .about .lg{display:none} .about .sm{display:inline}
+    .wordmark{font-size:1.35rem} .logo svg{width:32px;height:32px}
+    .app{grid-template-columns:1fr;padding-bottom:64px}
+    .side{border-right:0;padding:16px}
+    body[data-view="chat"] .side{display:none}
+    body:not([data-view="chat"]) .chat{display:none}
+    .chat{height:calc(100dvh - 150px)}
+    .side .pane-wrap{display:none}
+    body[data-view="tools"] .side>*:not(.pane-wrap){display:none}
+    body[data-view="tools"] .side .pane-wrap{display:block}
+    .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);
+          padding:6px 8px max(6px,env(safe-area-inset-bottom,0px))}
+    .dock button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.78rem;font-weight:700;color:var(--muted);padding:6px 0;cursor:pointer;border-radius:10px}
+    .dock button svg{width:22px;height:22px}
+    .dock button[aria-current="page"]{color:var(--seed-ink);background:var(--soft)}
+    .grid4{grid-template-columns:1fr}
+    .pill{display:none}
+    .toast{bottom:86px}
+    .ghost{white-space:nowrap;padding:6px 9px}
   }
+  @media (min-width:901px){ .side .pane-wrap{display:block} }
 </style>
 </head>
-<body>
+<body data-view="lesson">
 <header class="bar">
   <a class="logo" href="./" aria-label="GenIA, início">
     <svg viewBox="0 0 64 64" aria-hidden="true">
-      <rect x="10" y="10" width="20" height="20" rx="3" fill="#5B7CFA"/>
-      <rect x="34" y="10" width="20" height="20" rx="3" fill="#5B7CFA"/>
-      <rect x="10" y="34" width="20" height="20" rx="3" fill="#5B7CFA"/>
-      <rect x="34" y="34" width="20" height="20" rx="3" fill="#E0479E"/>
+      <rect x="10" y="10" width="20" height="20" rx="3" fill="#5B7CFA"/><rect x="34" y="10" width="20" height="20" rx="3" fill="#5B7CFA"/>
+      <rect x="10" y="34" width="20" height="20" rx="3" fill="#5B7CFA"/><rect x="34" y="34" width="20" height="20" rx="3" fill="#E0479E"/>
     </svg>
     <span class="wordmark">Gen<b>IA</b></span>
   </a>
-  <span class="sub">Retorno à sua escrita em genética</span>
-  <span class="tag">Biologia · 3ª série</span>
-  <div class="fs" role="group" aria-label="Tamanho da letra">
+  <span class="badge" title="A GenIA é um programa de inteligência artificial, não uma pessoa">IA</span>
+  <span class="sub">Genética em quatro aulas · Biologia, 3ª série</span>
+  <div class="tools">
+    <button type="button" class="about" id="open-about"><span class="lg">Sobre a GenIA</span><span class="sm">Sobre</span></button>
     <button type="button" id="fs-minus" aria-label="Diminuir a letra">A−</button>
     <button type="button" id="fs-plus" aria-label="Aumentar a letra">A+</button>
   </div>
@@ -142,87 +221,268 @@
 <div class="seq" aria-hidden="true" id="seq"></div>
 
 <div class="app">
-  <p class="mini-alert" role="note">Nunca digite seu nome, telefone, endereço ou senhas.</p>
-  <details class="help">
-    <summary>Como usar a GenIA</summary>
-    <div class="inner" id="help-inner"></div>
-  </details>
-
-  <aside class="panel">
-    <div class="hero">
-      <div class="punnett" aria-label="Quadro de Punnett do cruzamento Aa com Aa">
-        <span></span><span class="h">A</span><span class="h">a</span>
-        <span class="h">A</span><span class="c">AA</span><span class="c">Aa</span>
-        <span class="h">a</span><span class="c">Aa</span><span class="c r">aa</span>
+  <aside class="side" aria-label="Aula de hoje e ferramentas">
+    <section class="card start">
+      <h1>Bem-vindo ao caso do Davi.</h1>
+      <p>Em quatro aulas, você descobre como o albinismo passou de uma geração a outra. A GenIA conversa com você, mas quem pensa e escreve é você.</p>
+      <label class="label" for="code">1. Seu código</label>
+      <div class="field">
+        <input id="code" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" placeholder="3A-07" aria-describedby="code-hint">
       </div>
-      <h1>Escreva, receba um retorno, reescreva.</h1>
-    </div>
-    <div>
-      <p class="lead">A GenIA lê sua explicação sobre herança genética e aponta o que já está sustentado e o que ainda falta. A conclusão continua sendo sua.</p>
-    </div>
-    <section id="steps">
-      <p class="label">Como usar</p>
-      <ol class="gens">
-        <li><span class="gen">0</span><span class="sym ci"></span><span>Use <strong>janela anônima</strong> (Ctrl+Shift+N) ou <strong>modo visitante</strong> e feche ao terminar, para ninguém ver sua conversa.</span></li>
-        <li><span class="gen">I</span><span class="sym sq"></span><span>Digite o <strong>código</strong> que a professora entregou (ex.: E07).</span></li>
-        <li><span class="gen">II</span><span class="sym ci half"></span><span>Escolha: <strong>ler meu texto</strong>, <strong>quero uma pista</strong> ou <strong>tenho uma dúvida</strong>.</span></li>
-        <li><span class="gen">III</span><span class="sym sq full"></span><span>Reescreva e decida se concorda. <strong>Você pode discordar</strong> e defender o que escreveu.</span></li>
-      </ol>
+      <p class="hint" id="code-hint">Use o código do cartão que a professora entregou. Nunca use nome, matrícula ou número da chamada.</p>
     </section>
-    <section id="rubric">
-      <p class="label">Como seu texto é lido</p>
-      <ol class="rub">
-        <li><b>Alegação</b><span>Responde ao problema da aula?</span></li>
-        <li><b>Dados</b><span>Usa o cruzamento ou o heredograma como prova?</span></li>
-        <li><b>Justificativa</b><span>Liga os dados à alegação, passando por gene, cromossomo e herança?</span></li>
-        <li><b>Conceitos</b><span>Usa os conceitos corretamente? Este critério vem antes dos outros.</span></li>
-      </ol>
-    </section>
-    <details class="glos" id="glos">
-      <summary>Glossário rápido</summary>
-      <dl>
-        <dt>Gene</dt><dd>Trecho do DNA que contém a informação para uma característica.</dd>
-        <dt>Alelo</dt><dd>Cada uma das versões de um mesmo gene (por exemplo, A e a).</dd>
-        <dt>Genótipo</dt><dd>O par de alelos que a pessoa tem para um gene (AA, Aa ou aa).</dd>
-        <dt>Fenótipo</dt><dd>A característica que se observa, resultado do genótipo e do ambiente.</dd>
-        <dt>Homozigoto</dt><dd>Tem dois alelos iguais para o gene (AA ou aa).</dd>
-        <dt>Heterozigoto</dt><dd>Tem dois alelos diferentes para o gene (Aa).</dd>
-        <dt>Dominante</dt><dd>Alelo que se manifesta mesmo em dose única (A em Aa).</dd>
-        <dt>Recessivo</dt><dd>Alelo que só se manifesta em dose dupla (aa).</dd>
-        <dt>Gameta</dt><dd>Célula reprodutiva; leva só um alelo de cada gene.</dd>
-        <dt>Heredograma</dt><dd>Diagrama que mostra uma característica ao longo das gerações de uma família.</dd>
-      </dl>
-    </details>
-    <div class="alert" role="note"><strong>Nunca digite seu nome, telefone, endereço ou senhas.</strong>O que você escreve passa por empresas de tecnologia com servidores fora do Brasil.</div>
-    <p class="note">A GenIA é uma inteligência artificial e pode errar. Em caso de dúvida, quem decide é a sua professora.</p>
-    <p class="foot">Ferramenta de uma pesquisa de mestrado em Ensino de Ciências.</p>
-  </aside>
-  <div class="helix" aria-hidden="true"></div>
 
-  <main class="chat">
-    <iframe src="https://udify.app/chatbot/LeFOUh8CK40VBPQe" title="Conversa com a GenIA" allow="clipboard-write"></iframe>
+    <section>
+      <p class="label">2. Escolha a aula de hoje</p>
+      <ol class="trail" id="trail"></ol>
+    </section>
+
+    <section class="pane-wrap" aria-label="Ferramentas">
+      <p class="label">Ferramentas</p>
+      <div class="tabs" role="tablist" aria-label="Ferramentas">
+        <button role="tab" id="t-caso" aria-controls="p-caso" aria-selected="true">Caso</button>
+        <button role="tab" id="t-ajuda" aria-controls="p-ajuda" aria-selected="false" tabindex="-1">Ajuda</button>
+        <button role="tab" id="t-texto" aria-controls="p-texto" aria-selected="false" tabindex="-1">Seu texto</button>
+        <button role="tab" id="t-glos" aria-controls="p-glos" aria-selected="false" tabindex="-1">Glossário</button>
+      </div>
+      <div class="card pane" role="tabpanel" id="p-caso" aria-labelledby="t-caso">
+        <p style="margin:0 0 6px">Paulo e Lúcia têm pigmentação comum na pele e nos olhos. O filho deles, <b>Davi</b>, tem albinismo. A <b>avó paterna</b> de Davi também tem.</p>
+        <svg class="pedigree" viewBox="0 0 300 200" role="img" aria-labelledby="ped-t">
+          <title id="ped-t">Heredograma: geração I, avô paterno sem albinismo e avó paterna com albinismo; geração II, Paulo e Lúcia sem albinismo; geração III, Davi com albinismo.</title>
+          <text class="g" x="6" y="38">I</text><text class="g" x="6" y="108">II</text><text class="g" x="6" y="178">III</text>
+          <line class="ln" x1="72" y1="32" x2="118" y2="32"/><line class="ln" x1="95" y1="32" x2="95" y2="76"/>
+          <line class="ln" x1="95" y1="76" x2="95" y2="88"/>
+          <line class="ln" x1="108" y1="102" x2="182" y2="102"/><line class="ln" x1="145" y1="102" x2="145" y2="158"/>
+          <rect class="un" x="44" y="18" width="28" height="28" rx="2"/>
+          <circle class="af" cx="132" cy="32" r="14"/>
+          <rect class="un" x="80" y="88" width="28" height="28" rx="2"/>
+          <circle class="un" cx="196" cy="102" r="14"/>
+          <rect class="af" x="131" y="158" width="28" height="28" rx="2"/>
+          <text x="40" y="62">avô</text><text x="150" y="36">avó</text>
+          <text x="76" y="132">Paulo</text><text x="214" y="106">Lúcia</text><text x="166" y="176">Davi</text>
+        </svg>
+        <p class="legend"><span><i></i>homem</span><span><i style="border-radius:50%"></i>mulher</span><span><i class="af"></i>com albinismo</span></p>
+        <p class="small">O heredograma vale para as quatro aulas. Use-o como prova do que você afirma.</p>
+      </div>
+      <div class="card pane" role="tabpanel" id="p-ajuda" aria-labelledby="t-ajuda" hidden>
+        <p class="small" style="margin-bottom:6px">Travou? Toque num botão: o pedido é copiado. Depois é só colar na conversa (Ctrl+V ou tocar e segurar).</p>
+        <div class="chips">
+          <button class="chip" data-copy="Dica leve">Dica leve</button>
+          <button class="chip" data-copy="Dica forte">Dica forte</button>
+          <button class="chip" data-copy="Exemplo parecido">Exemplo parecido</button>
+          <button class="chip" data-copy="Pode explicar em frases curtas, sem símbolos?">Explicar de outro jeito</button>
+          <button class="chip end" data-copy="Terminei">Terminei</button>
+        </div>
+        <p class="small"><b>Dica leve:</b> uma pergunta que aponta onde olhar. <b>Dica forte:</b> o conceito de que você precisa, sem a resposta. <b>Exemplo parecido:</b> um caso diferente já resolvido.</p>
+      </div>
+      <div class="card pane" role="tabpanel" id="p-texto" aria-labelledby="t-texto" hidden>
+        <p class="small" style="margin-bottom:10px">É assim que a GenIA e a professora leem a sua explicação:</p>
+        <ol class="rub">
+          <li><b>Alegação</b><span>Responde ao problema do caso?</span></li>
+          <li><b>Dados</b><span>Usa o heredograma ou o cruzamento como prova?</span></li>
+          <li><b>Justificativa</b><span>Liga os dados à alegação, passando por gene, alelo e herança?</span></li>
+          <li><b>Conceitos</b><span>Os conceitos estão corretos? Este critério vem antes dos outros.</span></li>
+        </ol>
+        <p class="marks">No retorno: <b>✔</b> o que está sustentado · <b>➜</b> o que falta e por quê · <b>?</b> o próximo passo. A linha de progresso (✔ ○) <b>não é nota</b>.</p>
+      </div>
+      <div class="card pane" role="tabpanel" id="p-glos" aria-labelledby="t-glos" hidden>
+        <dl class="glos">
+          <dt>Gene</dt><dd>Trecho do DNA com a informação para uma característica.</dd>
+          <dt>Alelo</dt><dd>Cada versão de um mesmo gene (por exemplo, A e a).</dd>
+          <dt>Genótipo</dt><dd>O par de alelos da pessoa para um gene (AA, Aa ou aa).</dd>
+          <dt>Fenótipo</dt><dd>A característica que se observa.</dd>
+          <dt>Homozigoto / heterozigoto</dt><dd>Dois alelos iguais (AA, aa) / diferentes (Aa).</dd>
+          <dt>Dominante / recessivo</dt><dd>Aparece com um alelo só (A) / só aparece com dois (aa). Recessivo não quer dizer mais fraco nem mais raro.</dd>
+          <dt>Portador</dt><dd>Quem tem um alelo recessivo (Aa) sem manifestar a característica.</dd>
+          <dt>Gameta</dt><dd>Célula reprodutiva; leva só um alelo de cada gene (1ª Lei de Mendel).</dd>
+          <dt>Heredograma</dt><dd>Diagrama de uma característica ao longo das gerações de uma família.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <div class="alert" role="note"><strong>Nunca digite seu nome, telefone, endereço, fotos ou senhas.</strong>O que você escreve passa por empresas de tecnologia com servidores fora do Brasil. Em computador usado por outras turmas, abra uma janela anônima e feche ao terminar.</div>
+    <p class="foot">A GenIA é uma inteligência artificial e pode errar: confira com a professora ou com o livro. Se algo te preocupa ou te faz mal, fale com um adulto da escola. CVV 188 · SAMU 192 · Disque 100.</p>
+  </aside>
+
+  <main class="chat" aria-label="Conversa com a GenIA">
+    <div class="chat-head">
+      <div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="10" width="20" height="20" rx="3" fill="#5B7CFA"/><rect x="34" y="10" width="20" height="20" rx="3" fill="#5B7CFA"/><rect x="10" y="34" width="20" height="20" rx="3" fill="#5B7CFA"/><rect x="34" y="34" width="20" height="20" rx="3" fill="#E0479E"/></svg></div>
+      <div class="who"><b>GenIA</b><span id="chat-sub">Escolha a aula de hoje para começar</span></div>
+      <span class="pill">Não é nota</span>
+      <button type="button" class="ghost" id="restart" hidden>Aulas</button>
+    </div>
+    <div class="frame">
+      <div class="welcome" id="welcome">
+        <div class="box">
+          <div class="punnett" aria-hidden="true">
+            <span></span><span class="h">A</span><span class="h">a</span>
+            <span class="h">A</span><span class="c">AA</span><span class="c">Aa</span>
+            <span class="h">a</span><span class="c">Aa</span><span class="c r">aa</span>
+          </div>
+          <h2>Por que o Davi tem albinismo, se os pais não têm?</h2>
+          <p>Digite seu código, escolha a aula de hoje e toque em <b>Começar</b>. A conversa abre já com os seus dados preenchidos.</p>
+          <button type="button" class="go" id="go-welcome">Escolher a aula</button>
+        </div>
+      </div>
+      <iframe id="chat" title="Conversa com a GenIA" allow="clipboard-write" hidden></iframe>
+    </div>
+    <p class="chat-foot">Abriu a conversa de outra aula? Toque em ↻ no alto do chat. · A GenIA pode errar; quem avalia é a professora.</p>
   </main>
 </div>
+
+<nav class="dock" aria-label="Seções">
+  <button type="button" data-view="lesson" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor"/></svg>Aula</button>
+  <button type="button" data-view="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Conversa</button>
+  <button type="button" data-view="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="6" r="3"/><circle cx="17" cy="6" r="3" fill="currentColor"/><path d="M7 9v4h10V9M12 13v4"/><rect x="9" y="17" width="6" height="5" rx="1"/></svg>Caso e ajuda</button>
+</nav>
+
+<dialog id="about" aria-labelledby="about-t">
+  <div class="dlg">
+    <button type="button" class="close" id="close-about">Fechar</button>
+    <h2 id="about-t">Sobre a GenIA</h2>
+    <p>A GenIA é um agente conversacional de inteligência artificial que acompanha estudantes da 3ª série do ensino médio em <b>quatro aulas de genética</b>, todas sobre o mesmo caso: um menino com albinismo, filho de pais sem albinismo. Em cada aula ela assume uma função diferente.</p>
+    <div class="grid4">
+      <div><small>Aula 1</small><b>Tutor por etapas</b>Conduz a leitura do heredograma, uma etapa por vez, até o estudante escrever a própria explicação.</div>
+      <div><small>Aula 2</small><b>Debate de hipóteses</b>Defende uma explicação concorrente e só cede quando o estudante usa um dado do heredograma.</div>
+      <div><small>Aula 3</small><b>Colega que erra</b>Apresenta o texto de um colega com um erro de genética para o estudante achar e corrigir.</div>
+      <div><small>Aula 4</small><b>Leitor crítico</b>Lê o texto final do estudante e devolve um retorno curto: o que está sustentado, o que falta e o próximo passo.</div>
+    </div>
+    <h3>Cuidados</h3>
+    <ul>
+      <li>Diz que é uma IA e que pode errar; não entrega respostas prontas nem reescreve o texto do estudante.</li>
+      <li>Não pede nem usa dados pessoais; o estudante entra só com um código de turma e número.</li>
+      <li>Não dá nota: a linha de progresso mostra o que falta, e quem avalia é o professor regente.</li>
+      <li>Diante de sofrimento ou violência, acolhe e orienta a procurar um adulto da escola (CVV 188, SAMU 192, Disque 100).</li>
+      <li>Responde com base num material de referência com fontes de domínio público (MedlinePlus Genetics e NHGRI, dos EUA).</li>
+    </ul>
+    <h3>Como foi preparada</h3>
+    <p>As instruções foram ajustadas com um protocolo de avaliação de agentes conversacionais desenvolvido numa pesquisa de mestrado em Ensino de Ciências, antes do uso com estudantes. A conversa roda na plataforma Dify, com um modelo de linguagem da OpenAI.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-  // Faixa de sequência: bases coloridas (decorativa)
-  (function(){
-    var s="ATGGCTAGCATCGATTACGGATCCAGTCAAGCTTGCATGCCTGCAGGTCGACTCTAGAGGATCCCCGGGTACCGAGCTCGAATTC";
-    var el=document.getElementById("seq"), h="";
-    for(var k=0;k<3;k++) for(var i=0;i<s.length;i++) h+='<i class="'+s[i]+'">'+s[i]+'</i>';
-    el.innerHTML=h;
-    // Mesmo "Como usar" no celular, sem duplicar o texto no código
-    var st=document.getElementById("steps").cloneNode(true); st.removeAttribute("id");
-    st.querySelector(".label").remove();
-    var hi=document.getElementById("help-inner"); hi.appendChild(st);
-    ["rubric","glos"].forEach(function(id){var c=document.getElementById(id).cloneNode(true);c.removeAttribute("id");c.style.marginTop="14px";hi.appendChild(c);});
-    // Tamanho da letra (preferência guardada só neste navegador)
-    var root=document.documentElement, size=16;
-    try{ size=parseInt(localStorage.getItem("genia-fs"))||16; }catch(e){}
-    function apply(){ root.style.fontSize=size+"px"; document.body.style.fontSize=size+"px"; try{localStorage.setItem("genia-fs",size);}catch(e){} }
-    apply();
-    document.getElementById("fs-plus").onclick=function(){ size=Math.min(22,size+2); apply(); };
-    document.getElementById("fs-minus").onclick=function(){ size=Math.max(14,size-2); apply(); };
-  })();
+(function(){
+  var CHAT = "https://udify.app/chatbot/LeFOUh8CK40VBPQe";
+  // Os valores de "aula" precisam ser IGUAIS às opções do campo no Dify.
+  var AULAS = [
+    {n:1, v:"1 – Tutor por etapas: resolver o heredograma", title:"Tutor por etapas", goal:"Resolver o heredograma passo a passo",
+     steps:["Responda uma pergunta de cada vez sobre o heredograma.","Diga como chegou a cada resposta.","Termine com a frase: “Davi tem albinismo porque…”."],
+     genia:"A GenIA faz uma pergunta por vez e só passa à próxima quando você explica a anterior.", bring:"Só o heredograma."},
+    {n:2, v:"2 – Debate de hipóteses com a GenIA", title:"Debate de hipóteses", goal:"Defender sua explicação com dados",
+     steps:["Cole a frase que você escreveu na aula 1.","A GenIA defende outra explicação: rebata com um dado do heredograma.","Escreva uma frase nova: “O heredograma mostra que…”."],
+     genia:"A GenIA defende uma hipótese só para o debate e diz “Você me convenceu porque…” quando você usa uma prova.", bring:"A frase da aula 1."},
+    {n:3, v:"3 – Colega que erra: achar e corrigir o erro", title:"Colega que erra", goal:"Achar e corrigir o erro de um colega",
+     steps:["Leia a explicação do colega: ela tem um erro de genética.","Escolha onde está o erro (A, B ou C).","Corrija o trecho em uma frase e diga por quê."],
+     genia:"A GenIA mostra o texto de um colega com um erro de propósito e confere a sua correção.", bring:"O que você já sabe das aulas 1 e 2."},
+    {n:4, v:"4 – Leitor crítico: revisar o texto final", title:"Leitor crítico", goal:"Revisar o seu texto final",
+     steps:["Junte as frases das aulas 1 a 3 num texto de 3 a 4 linhas.","Diga o que acha mais forte e mais fraco nele.","Leia o retorno e reescreva (no máximo duas vezes)."],
+     genia:"A GenIA lê o texto e devolve um retorno curto: o que está sustentado, o que falta e o próximo passo.", bring:"As frases das aulas 1, 2 e 3."}
+  ];
+  var S = sessionStorage, $ = function(id){return document.getElementById(id)};
+  var current = null;
+
+  // Faixa de sequência
+  var s="ATGGCTAGCATCGATTACGGATCCAGTCAAGCTTGCATGCCTGCAGGTCGACTCTAGAGGATCCCCGGGTACCGAGCTCGAATTC", h="";
+  for(var k=0;k<3;k++) for(var i=0;i<s.length;i++) h+='<i class="'+s[i]+'">'+s[i]+'</i>';
+  $("seq").innerHTML=h;
+
+  // Trilha
+  var trail=$("trail");
+  AULAS.forEach(function(a){
+    var li=document.createElement("li"); li.className="step"; li.dataset.n=a.n;
+    li.innerHTML='<button type="button" aria-expanded="false" aria-controls="more-'+a.n+'"><span class="node" aria-hidden="true">'+a.n+'</span>'+
+      '<span class="t"><small>Aula '+a.n+'</small><b>'+a.title+'</b><span class="who">'+a.goal+'</span></span><span class="chev" aria-hidden="true">›</span></button>'+
+      '<div class="more" id="more-'+a.n+'"><p class="who"><b>Traga:</b> '+a.bring+'</p><ol>'+a.steps.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ol>'+
+      '<p class="who">'+a.genia+'</p><button type="button" class="go" data-start="'+a.n+'">Começar a aula '+a.n+' →</button></div>';
+    trail.appendChild(li);
+  });
+  function select(n, scroll){
+    [].forEach.call(trail.children,function(li){var on=+li.dataset.n===n; li.classList.toggle("on",on); li.firstChild.setAttribute("aria-expanded",on)});
+    S.setItem("genia-aula",n);
+    if(scroll){ var el=trail.querySelector('[data-n="'+n+'"]'); el && el.scrollIntoView({block:"nearest",behavior:"smooth"}); }
+  }
+  trail.addEventListener("click",function(e){
+    var st=e.target.closest("[data-start]"); if(st){ start(+st.dataset.start); return; }
+    var b=e.target.closest(".step>button"); if(b){ var n=+b.parentNode.dataset.n; select(b.getAttribute("aria-expanded")==="true"?0:n); }
+  });
+
+  // Código
+  var code=$("code"), hint=$("code-hint"), RE=/^[1-3][A-Z]-\d{2}$/;
+  function normCode(){ var v=code.value.toUpperCase().replace(/[^0-9A-Z-]/g,""); if(/^[1-3][A-Z]\d/.test(v)) v=v.slice(0,2)+"-"+v.slice(2); code.value=v.slice(0,5); return code.value; }
+  code.addEventListener("input",function(){
+    var v=normCode(); S.setItem("genia-code",v);
+    if(!v){ hint.className="hint"; hint.textContent="Use o código do cartão que a professora entregou. Nunca use nome, matrícula ou número da chamada."; }
+    else if(RE.test(v)){ hint.className="hint ok"; hint.textContent="Código pronto. Agora escolha a aula de hoje."; }
+    else { hint.className="hint bad"; hint.textContent="Formato: série, turma, hífen e dois números (ex.: 3A-07)."; }
+  });
+
+  // Abre a conversa já preenchida (o Dify aceita os campos na URL, compactados em gzip e base64)
+  async function enc(t){
+    if(!window.CompressionStream) return null;
+    var cs=new CompressionStream("gzip"), w=cs.writable.getWriter(); w.write(new TextEncoder().encode(t)); w.close();
+    var b=new Uint8Array(await new Response(cs.readable).arrayBuffer()), bin=""; for(var i=0;i<b.length;i++) bin+=String.fromCharCode(b[i]);
+    return encodeURIComponent(btoa(bin));
+  }
+  async function start(n){
+    var v=normCode();
+    if(!RE.test(v)){ toast("Primeiro digite o seu código (ex.: 3A-07)."); setView("lesson"); code.focus(); return; }
+    var a=AULAS[n-1]; current=a; select(n);
+    var c1=await enc(v), c2=await enc(a.v), url=CHAT+(c1&&c2?"?codigo="+c1+"&aula="+c2:"");
+    var f=$("chat"); f.src=url; f.hidden=false; $("welcome").hidden=true;
+    $("chat-sub").textContent="Aula "+a.n+" · "+a.title+" · código "+v;
+    $("restart").hidden=false;
+    toast("Se aparecer a conversa de outra aula, toque em ↻ (nova conversa) no alto do chat. Depois confira o código e a aula e toque em “Iniciar conversa”.");
+    setView("chat");
+  }
+  $("restart").onclick=function(){ setView("lesson"); trail.scrollIntoView({behavior:"smooth"}); };
+  $("go-welcome").onclick=function(){ var n=+S.getItem("genia-aula")||1; select(n,true); (RE.test(normCode())?trail:code).focus&&(RE.test(code.value)?trail.querySelector('[data-n="'+n+'"] button').focus():code.focus()); };
+
+  // Abas das ferramentas
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function openTab(t){ tabs.forEach(function(x){var on=x===t; x.setAttribute("aria-selected",on); x.tabIndex=on?0:-1; $(x.getAttribute("aria-controls")).hidden=!on}); }
+  tabs.forEach(function(t,i){
+    t.onclick=function(){openTab(t)};
+    t.onkeydown=function(e){ var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(d){var nt=tabs[(i+d+tabs.length)%tabs.length]; openTab(nt); nt.focus(); e.preventDefault();} };
+  });
+
+  // Botões de ajuda: copiar e colar no chat (a conversa fica em outro site, então a página não escreve nela)
+  document.addEventListener("click",function(e){
+    var c=e.target.closest("[data-copy]"); if(!c) return;
+    var t=c.dataset.copy, done=function(){ toast("“"+t+"” copiado. Cole na conversa e envie."); };
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(done,function(){toast("Digite na conversa: "+t)}); else toast("Digite na conversa: "+t);
+  });
+
+  // Celular: abas inferiores
+  function setView(v){
+    document.body.dataset.view=v;
+    [].forEach.call(document.querySelectorAll(".dock button"),function(b){ b.dataset.view===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"); });
+    if(v==="tools") openTab(tabs[0]);
+  }
+  [].forEach.call(document.querySelectorAll(".dock button"),function(b){ b.onclick=function(){ setView(b.dataset.view); }; });
+
+  // Aviso curto
+  var tt; function toast(m){ var el=$("toast"); el.textContent=m; el.classList.add("show"); clearTimeout(tt); tt=setTimeout(function(){el.classList.remove("show")},Math.max(3800,m.length*70)); }
+
+  // Sobre
+  var dlg=$("about");
+  $("open-about").onclick=function(){ dlg.showModal ? dlg.showModal() : dlg.setAttribute("open",""); };
+  $("close-about").onclick=function(){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); };
+  dlg.addEventListener("click",function(e){ if(e.target===dlg) dlg.close(); });
+
+  // Tamanho da letra
+  var root=document.documentElement, size=16;
+  try{ size=parseInt(localStorage.getItem("genia-fs"))||16; }catch(e){}
+  function apply(){ root.style.fontSize=size+"px"; document.body.style.fontSize=size+"px"; try{localStorage.setItem("genia-fs",size);}catch(e){} }
+  apply();
+  $("fs-plus").onclick=function(){ size=Math.min(22,size+2); apply(); };
+  $("fs-minus").onclick=function(){ size=Math.max(14,size-2); apply(); };
+
+  // Retoma o que foi digitado nesta aba (sessionStorage: some ao fechar o navegador)
+  code.value=S.getItem("genia-code")||""; if(code.value) code.dispatchEvent(new Event("input"));
+  var last=+S.getItem("genia-aula"); if(last) select(last);
+})();
 </script>
 <!-- VLibras: tradutor oficial para Libras (Governo Federal) -->
 <div vw class="enabled">
